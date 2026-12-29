@@ -16,12 +16,12 @@ td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(
 </style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/" aria-current=page>Get started</a><a href="../servable/">Write a servable</a><a href="../pages/">Pages</a><a href="../app/">The app</a><a href="../clients/">Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="get-started">Get started</h1>
 <p>You need Android Studio, or JDK 21 and the Android SDK, and a device or emulator with Android 11 or later.</p>
 <h2 id="run-the-example">Run the example</h2>
-<pre><code>git clone https://github.com/servablekit/servable-example
-cd servable-example
+<pre><code>git clone https://github.com/servablekit/servable-examples
+cd servable-examples
 ./gradlew :app:installDebug</code></pre>
 <p>Open Notes on the device, choose a username and password, and switch the server on. <strong>Open</strong> is the page everyone paired sees; <strong>Manage</strong> is the owner's. From another device on the same network, open the address on the screen in a browser.</p>
 <h2 id="what-is-in-it">What is in it</h2>
-<div class="table"><table><tr><th>Where</th><th>What</th></tr><tr><td><code>notes/</code></td><td>The servable: plain Kotlin, tested without a device.</td></tr><tr><td><code>app/</code></td><td>The app: one class, a build file, a name and an icon.</td></tr></table></div>
+<div class="table"><table><tr><th>Where</th><th>What</th></tr><tr><td><code>servables/notes/</code></td><td>The servable: plain Kotlin, tested without a device.</td></tr><tr><td><code>app/</code></td><td>The app: one class, a build file, a name and an icon.</td></tr></table></div>
 <h2 id="in-a-project-of-your-own">In a project of your own</h2>
 <p>The libraries and the plugin are on this site. In <code>settings.gradle.kts</code>:</p>
 <pre><code>pluginManagement {
