@@ -1,0 +1,152 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.servablekit",
+    "module": "servable-core",
+    "version": "0.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.servablekit",
+          "module": "servable",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-server-core",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-core-0.1.1.jar",
+          "url": "servable-core-0.1.1.jar",
+          "size": 1024597,
+          "sha512": "aeb461c25a17db6c4cd9eba8bd590d4d589fd36b0615103fa688ada2bcf0b0a2f2e70de10daaded76d923b165ca8f32af809a4d858e932aa8847ebd69b07e7ee",
+          "sha256": "f46a9fa7214f4d1df4b9e0c7b07a5701d08da3dda773980bb5e66ac7242c7db4",
+          "sha1": "7d102a64cd04e59045795b439c0b195fe643e984",
+          "md5": "4368445ac5b35e620751995cf5a6ddb0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.ktor",
+          "module": "ktor-server-websockets",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "com.google.zxing",
+          "module": "core",
+          "version": {
+            "requires": "3.5.3"
+          }
+        },
+        {
+          "group": "io.github.servablekit",
+          "module": "servable",
+          "version": {
+            "requires": "0.1.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-server-core",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-core-0.1.1.jar",
+          "url": "servable-core-0.1.1.jar",
+          "size": 1024597,
+          "sha512": "aeb461c25a17db6c4cd9eba8bd590d4d589fd36b0615103fa688ada2bcf0b0a2f2e70de10daaded76d923b165ca8f32af809a4d858e932aa8847ebd69b07e7ee",
+          "sha256": "f46a9fa7214f4d1df4b9e0c7b07a5701d08da3dda773980bb5e66ac7242c7db4",
+          "sha1": "7d102a64cd04e59045795b439c0b195fe643e984",
+          "md5": "4368445ac5b35e620751995cf5a6ddb0"
+        }
+      ]
+    }
+  ]
+}

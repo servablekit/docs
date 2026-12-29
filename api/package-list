@@ -6,5 +6,7 @@ io.github.servablekit
 io.github.servablekit.manager
 module:servable-android
 io.github.servablekit.android
+module:servable-jvm
+io.github.servablekit.jvm
 module:servable-protocol
 io.github.servablekit.protocol
