@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ServableKit</title><link rel="icon" href="icon.png"><style>
+:root{--bg:#fff;--panel:#f6f7f9;--text:#1b1d21;--muted:#5d636e;--line:#dfe2e7;--link:#1d5fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#17191d;--text:#e8eaed;--muted:#a0a6b0;--line:#2a2d33;--link:#8ec1ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--link)}.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{padding:32px 16px;position:sticky;top:0;align-self:start}nav strong{display:block;margin:0 10px 12px;font-size:18px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--panel);color:var(--text)}
+main{padding:32px 24px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:21px;margin:36px 0 10px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(--line);border-radius:14px;margin:0 8px 0 0}
+@media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
+</style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="./" aria-current=page>Home</a><a href="start/">Get started</a><a href="servable/">Write a servable</a><a href="pages/">Pages</a><a href="app/">The app</a><a href="clients/">Clients</a><a href="api/">API reference</a><a href="versions/">Versions</a><a href="licence/">Licence</a></nav><main><h1 id="servablekit">ServableKit</h1>
+<p>ServableKit makes an Android phone, tablet or TV box a server. You write what it serves, called a <strong>servable</strong>; the kit does the rest: the app's screens, the service that keeps it on, the owner's account, pairing devices, people and guests, storage, and pages in a browser.</p>
+<pre><code>class NotesApp : ServerApp() {
+    override val bundle =
+        ServableBundle(
+            port = 8090,
+            servables = { given -&gt; listOf(NotesServable(given.host.storage(&quot;notes&quot;).folder)) },
+        )
+}</code></pre>
+<p><img alt="The example's home screen" src="home.png"> <img alt="The example's page for its owner" src="manager.png"></p>
+<ul>
+<li><a href="start/">Get started</a>: the example, built and running.</li>
+<li><a href="servable/">Write a servable</a>: what you write, piece by piece.</li>
+<li><a href="pages/">Pages</a>: the owner's and everyone's, in a browser.</li>
+<li><a href="app/">The app</a>: its build file, permissions and release.</li>
+<li><a href="clients/">Clients</a>: an app of your own that signs in to the server.</li>
+<li><a href="api/">API reference</a></li>
+<li><a href="versions/">Versions</a> and <a href="licence/">Licence</a></li>
+</ul>
+<h2 id="the-libraries">The libraries</h2>
+<div class="table"><table><tr><th>Library</th><th>What it is</th></tr><tr><td><code>io.github.servablekit:servable</code></td><td>What a servable is written against. Plain Kotlin, nothing of Android.</td></tr><tr><td><code>io.github.servablekit:servable-android</code></td><td>The app: extend <code>ServerApp</code>.</td></tr><tr><td><code>io.github.servablekit:servable-protocol</code></td><td>The messages between a server and a client, for a client in Kotlin on Android, iOS, tvOS, the JVM or the web.</td></tr><tr><td><code>io.github.servablekit:servable-core</code></td><td>The server itself. Comes with <code>servable-android</code>; its classes may change in any version.</td></tr><tr><td><code>io.github.servablekit.app</code></td><td>The Gradle plugin that builds the app.</td></tr></table></div></main></div></body></html>

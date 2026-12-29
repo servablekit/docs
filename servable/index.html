@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write a servable · ServableKit</title><link rel="icon" href="../icon.png"><style>
+:root{--bg:#fff;--panel:#f6f7f9;--text:#1b1d21;--muted:#5d636e;--line:#dfe2e7;--link:#1d5fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#17191d;--text:#e8eaed;--muted:#a0a6b0;--line:#2a2d33;--link:#8ec1ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--link)}.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{padding:32px 16px;position:sticky;top:0;align-self:start}nav strong{display:block;margin:0 10px 12px;font-size:18px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--panel);color:var(--text)}
+main{padding:32px 24px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:21px;margin:36px 0 10px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(--line);border-radius:14px;margin:0 8px 0 0}
+@media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
+</style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/">Get started</a><a href="../servable/" aria-current=page>Write a servable</a><a href="../pages/">Pages</a><a href="../app/">The app</a><a href="../clients/">Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="write-a-servable">Write a servable</h1>
+<p>A servable is a class that implements <code>Servable</code>. Keep it in a plain Kotlin module that depends on <code>io.github.servablekit:servable</code> alone: it can then be tested without a device. <code>NotesServable</code> in the example is a whole one.</p>
+<h2 id="what-every-servable-says">What every servable says</h2>
+<div class="table"><table><tr><td><code>id</code></td><td>Short, lower case, and never changed: its storage and addresses are under it.</td></tr><tr><td><code>name</code></td><td>As people see it.</td></tr><tr><td><code>api</code></td><td>Your API's version, for your own clients.</td></tr><tr><td><code>mount(route)</code></td><td>Its routes, in Ktor. Put them under <code>/api/{id}</code>.</td></tr><tr><td><code>start(host)</code>, <code>stop()</code></td><td>It begins, and it ends. A new one is made for the next start.</td></tr><tr><td><code>status</code></td><td>Starting, running or failed, with a line to say why.</td></tr><tr><td><code>handOff(device)</code></td><td>What a paired device is given. An empty list for a servable without clients of its own.</td></tr></table></div>
+<p>Routes are mounted before <code>start</code>, so a request can come first: answer it, or refuse it, without the host.</p>
+<h2 id="what-the-host-gives">What the host gives</h2>
+<div class="table"><table><tr><td><code>host.storage(id).folder</code></td><td>Its private folder. Uninstalling the app removes it.</td></tr><tr><td><code>host.storage(id).media</code></td><td>The media folder. It stays when the app is removed if the app has <a href="../app/#all-files-access">all-files access</a>.</td></tr><tr><td><code>host.identity(id).device(signIn)</code></td><td>Who a request is from; null for nobody.</td></tr><tr><td><code>host.conditions</code></td><td>Charging, unmetered network, too hot, free space. Look before heavy work.</td></tr><tr><td><code>host.busy(&quot;Scanning&quot;)</code></td><td>Keeps the device awake until it is closed.</td></tr><tr><td><code>host.people(id)</code></td><td>Everyone and every device, for a servable that keeps users of its own.</td></tr><tr><td><code>host.log(id)</code></td><td>Its log.</td></tr></table></div>
+<h2 id="who-is-asking">Who is asking</h2>
+<p>Your own routes check for themselves. A client sends <code>Authorization: Bearer</code> and its sign-in:</p>
+<pre><code>val signIn = call.request.headers[HttpHeaders.Authorization]?.removePrefix(&quot;Bearer &quot;)
+val device = signIn?.let { host.identity(id).device(it) } ?: return@get call.respond(HttpStatusCode.Unauthorized)</code></pre>
+<ul>
+<li>The owner's device has <code>person == null</code> and <code>guest == false</code>.</li>
+<li>A person's has their <code>person</code> id.</li>
+<li>A guest's has <code>guest == true</code> and a <code>guestLevel</code>: one of the levels you list in <code>guestLevels</code>, or <code>off</code>. The owner picks it, and <strong>your routes must hold guests to it</strong>. A servable that lists none gives guests nothing.</li>
+<li><code>only</code>, on a guest's device, is the one thing it was let in for. Its level is <code>one-item</code>: refuse it if you share no single things.</li>
+</ul>
+<h2 id="on-the-home-screen">On the home screen</h2>
+<p>The kit draws these; you describe them.</p>
+<ul>
+<li><code>summary()</code>: a line under its name.</li>
+<li><code>figures()</code>: a few numbers.</li>
+<li><code>needs()</code>: what is missing, each with a button to the page that sees to it.</li>
+<li><code>settings()</code>: switches, choices and buttons.</li>
+<li><code>look</code>: its letter or picture, and its colours.</li>
+<li><code>door()</code>: its card's buttons for everyone, leading to its pages or an app.</li>
+<li><code>work</code>: jobs under way or failed, shown to the owner on every page.</li>
+</ul>
+<h2 id="files-to-fetch-later">Files to fetch later</h2>
+<p><code>given.packs</code> downloads a file, checks its size and SHA-256, and unpacks it into the servable's folder. Use it for what is too large to ship, when the owner asks for it.</p>
+<h2 id="a-program-in-another-language">A program in another language</h2>
+<p>Ship it in the app's <code>jniLibs</code> as <code>lib&lt;name&gt;.so</code>, one for each processor. <code>given.program(&quot;name&quot;)</code> is the file; run it with <code>ProcessBuilder</code>, listening on <code>127.0.0.1</code>, and end it in <code>stop()</code>.</p></main></div></body></html>

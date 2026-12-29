@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The app · ServableKit</title><link rel="icon" href="../icon.png"><style>
+:root{--bg:#fff;--panel:#f6f7f9;--text:#1b1d21;--muted:#5d636e;--line:#dfe2e7;--link:#1d5fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#17191d;--text:#e8eaed;--muted:#a0a6b0;--line:#2a2d33;--link:#8ec1ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--link)}.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{padding:32px 16px;position:sticky;top:0;align-self:start}nav strong{display:block;margin:0 10px 12px;font-size:18px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--panel);color:var(--text)}
+main{padding:32px 24px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:21px;margin:36px 0 10px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(--line);border-radius:14px;margin:0 8px 0 0}
+@media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
+</style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/">Get started</a><a href="../servable/">Write a servable</a><a href="../pages/">Pages</a><a href="../app/" aria-current=page>The app</a><a href="../clients/">Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="the-app">The app</h1>
+<h2 id="servablebundle">ServableBundle</h2>
+<div class="table"><table><tr><td><code>port</code></td><td>The port it asks for. The next free one is used when it is taken.</td></tr><tr><td><code>mediaFolder</code></td><td>Its media folder's name; <code>Media</code> if left out.</td></tr><tr><td><code>edition</code></td><td>Announces the server on the network (<code>_servable._tcp</code>). Leave it out for a server that is not looked for.</td></tr><tr><td><code>servables</code></td><td>Makes them. An app can have several.</td></tr></table></div>
+<h2 id="the-build-file">The build file</h2>
+<p>The plugin <code>io.github.servablekit.app</code> applies Android's, and sets the SDK versions, Java 21 and packaging. Debug builds have <code>.debug</code> added to their id, so both can be installed. <code>servableApp</code> has two settings:</p>
+<ul>
+<li><code>purpose(&quot;…&quot;)</code>, required: why the server stays on. Android records it with the service, and Google Play asks for it.</li>
+<li><code>signedWith(&quot;photos&quot;)</code>: signs releases with the key named by the Gradle properties <code>photos.storeFile</code>, <code>photos.storePassword</code>, <code>photos.keyAlias</code> and <code>photos.keyPassword</code>. Keep them in <code>~/.gradle/gradle.properties</code>, never in the project.</li>
+</ul>
+<h2 id="permissions">Permissions</h2>
+<div class="table"><table><tr><th>Permission</th><th>Why</th></tr><tr><td>Network</td><td>To serve.</td></tr><tr><td>Notifications</td><td>The notification that shows the server is on.</td></tr><tr><td>Foreground service, special use</td><td>To stay on. Google Play reviews it.</td></tr></table></div>
+<p>These come with the kit.</p>
+<h2 id="all-files-access">All-files access</h2>
+<p>The media folder is the app's own, and removing the app removes it. For one that stays, that can be on an SD card or a USB drive, or beside folders the owner already has, list the permission in your manifest:</p>
+<pre><code>&lt;uses-permission android:name=&quot;android.permission.MANAGE_EXTERNAL_STORAGE&quot; /&gt;</code></pre>
+<p>The kit then asks the owner for it. An app that does not list it never asks. Google Play allows it only to apps that need it for what they mainly do.</p>
+<h2 id="the-network">The network</h2>
+<p>The server speaks plain HTTP. It is for a home network: for use from outside, put it behind a VPN or a proxy with HTTPS.</p></main></div></body></html>

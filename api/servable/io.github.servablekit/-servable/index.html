@@ -1,0 +1,535 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Servable</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    ServableKit
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":servable/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":servable/main" data-filter=":servable/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    ServableKit
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="servable::io.github.servablekit/Servable///PointingToDeclaration//-762590224">
+  <div class="breadcrumbs"><a href="../../index.html">servable</a><span class="delimiter">/</span><a href="../index.html">io.github.servablekit</a><span class="delimiter">/</span><span class="current">Servable</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Servable</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">Servable</a> : <a href="../-described/index.html">Described</a></div><p class="paragraph"><strong>A servable</strong>: one thing a host serves, built in, in the host's process, and switched on or off there. It owns only its own work: its routes, what it hands a paired device, what it says of itself. Everything every servable needs alike (one port, identity, discovery, staying alive, storage) is the <a href="../-host/index.html">Host</a>'s.</p><p class="paragraph">What it shows on the kit's own screen it describes (<a href="../-described/index.html">Described</a>); the kit draws it.</p><p class="paragraph">It keeps no state shared with another servable, so one can move to a process of its own later.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1910317974%2FProperties%2F-762590224" anchor-label="api" id="1910317974%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="api.html"><span><span>api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1910317974%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="api.html">api</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The version of its API, in the hello's <code class="lang-kotlin">servables</code> (<code class="lang-kotlin">photos: 1</code>); a client checks it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1790347661%2FProperties%2F-762590224" anchor-label="changes" id="1790347661%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changes.html"><span><span>changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1790347661%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="changes.html">changes</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Something its pages show, or what it needs, has changed that neither <a href="status.html">status</a> nor <a href="work.html">work</a> tells: every open page draws itself again.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-711775212%2FProperties%2F-762590224" anchor-label="firstStep" id="-711775212%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="first-step.html"><span>first</span><wbr><span><span>Step</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-711775212%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="first-step.html">firstStep</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The manager's page its owner is to go through first, as a <a href="../../io.github.servablekit.manager/-nav-entry/path.html">io.github.servablekit.manager.NavEntry.path</a> under its prefix: a first run of its own (which services to have). Null once done, and for a servable with none. Until then the owner's front page and its other pages in the sidebar lead there, it has no card, and a device that pairs is handed nothing of it until it next asks. The kit's own pages stay open. Read at each request.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-867668503%2FProperties%2F-762590224" anchor-label="guestLevels" id="-867668503%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="guest-levels.html"><span>guest</span><wbr><span><span>Levels</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-867668503%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="guest-levels.html">guestLevels</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-guest-level/index.html">GuestLevel</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What a guest (a device paired for no one) may do here, from most to least: the owner picks one in Settings → People → Guests. One is the <a href="../-guest-level/default.html">GuestLevel.default</a>; <a href="../-guest-level/-companion/-o-f-f.html">GuestLevel.OFF</a> gives a guest no card and nothing of it. The level chosen reaches the servable as <a href="../-device/guest-level.html">Device.guestLevel</a>, and it enforces it in its own API and pages. None: guests get nothing of it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="137318383%2FProperties%2F-762590224" anchor-label="id" id="137318383%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="id.html"><span><span>id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="137318383%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="id.html">id</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Its id, for its storage (<a href="../-host/storage.html">Host.storage</a>), its log and later its own address (<code class="lang-kotlin">/s/{id}/</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1705703972%2FProperties%2F-762590224" anchor-label="look" id="-1705703972%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-described/look.html"><span><span>look</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1705703972%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="../-described/look.html">look</a><span class="token operator">: </span><a href="../-servable-look/index.html">ServableLook</a></div><div class="brief "><p class="paragraph">Its mark and accent beside its name.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="404248547%2FProperties%2F-762590224" anchor-label="manager" id="404248547%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="manager.html"><span><span>manager</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="404248547%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="manager.html">manager</a><span class="token operator">: </span><a href="../../io.github.servablekit.manager/-manager-pages/index.html">ManagerPages</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Its manager: the owner's pages in the browser, inside the kit's frame; null for a servable with none.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="293473070%2FProperties%2F-762590224" anchor-label="moves" id="293473070%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="moves.html"><span><span>moves</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="293473070%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="moves.html">moves</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What moves on often has moved — how far a download is —: only the parts of its pages that listen for it (<a href="../../io.github.servablekit.manager/-w-o-r-k_-e-v-e-n-t.html">io.github.servablekit.manager.WORK_EVENT</a>) draw themselves again.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-279750337%2FProperties%2F-762590224" anchor-label="name" id="-279750337%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="name.html"><span><span>name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-279750337%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="name.html">name</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Its name, as the host shows it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-352247957%2FProperties%2F-762590224" anchor-label="ownerPorts" id="-352247957%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="owner-ports.html"><span>owner</span><wbr><span><span>Ports</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-352247957%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="owner-ports.html">ownerPorts</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-owner-port/index.html">OwnerPort</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Ports of its own, for its owner alone (<a href="../-owner-port/index.html">OwnerPort</a>); read once, as the host starts to serve. None on most.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1078736507%2FProperties%2F-762590224" anchor-label="people" id="1078736507%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="people.html"><span><span>people</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1078736507%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="people.html">people</a><span class="token operator">: </span><a href="../../io.github.servablekit.manager/-people-pages/index.html">PeoplePages</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Its pages for paired devices and the owner, under <code class="lang-kotlin">/{id}/</code>, in the kit's people frame; null for none.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-512117503%2FProperties%2F-762590224" anchor-label="readFolders" id="-512117503%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-folders.html"><span>read</span><wbr><span><span>Folders</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-512117503%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="read-folders.html">readFolders</a><span class="token operator">: </span><a href="../-read-folders/index.html">ReadFolders</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The folders it reads where they are, added on the kit's Storage page; null for a servable that reads none.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="667311736%2FProperties%2F-762590224" anchor-label="status" id="667311736%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="status.html"><span><span>status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="667311736%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="status.html">status</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/StateFlow///PointingToDeclaration/">StateFlow</span><span class="token operator">&lt;</span><a href="../-servable-status/index.html">ServableStatus</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What it is doing, for the host's screen and notification.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1203892359%2FProperties%2F-762590224" anchor-label="work" id="-1203892359%2FProperties%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="work.html"><span><span>work</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1203892359%2FProperties%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="work.html">work</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/StateFlow///PointingToDeclaration/">StateFlow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-work/index.html">Work</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Its jobs under way and those that failed, drawn on every manager page (<a href="../-work/index.html">Work</a>); none for one that shows its own.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-431841373%2FFunctions%2F-762590224" anchor-label="changesFor" id="-431841373%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changes-for.html"><span>changes</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-431841373%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="changes-for.html"><span class="token function">changesFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">device<span class="token operator">: </span><a href="../-device/index.html">Device</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="../-told/index.html">Told</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What <a href="changes-for.html">device</a> is to be told of as it changes, for as long as it is collected (<a href="../../../servable-protocol/io.github.servablekit.protocol/-host-changes/index.html">io.github.servablekit.protocol.HostChanges</a>): nothing it may not read. Its hand-off is not one of these, for the host compares that itself.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="139341180%2FFunctions%2F-762590224" anchor-label="door" id="139341180%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="door.html"><span><span>door</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="139341180%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="door.html"><span class="token function">door</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-door/index.html">Door</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Its card on the kit's front page (<a href="../-door/index.html">Door</a>); null for none, so no card. Read each time the page is drawn.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1062620176%2FFunctions%2F-762590224" anchor-label="figures" id="-1062620176%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-described/figures.html"><span><span>figures</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1062620176%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-described/figures.html"><span class="token function">figures</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-figure/index.html">Figure</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Its few figures, as a strip under its name: Films 1, Series 0, Downloading 0.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="608345775%2FFunctions%2F-762590224" anchor-label="handOff" id="608345775%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hand-off.html"><span>hand</span><wbr><span><span>Off</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="608345775%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="hand-off.html"><span class="token function">handOff</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">device<span class="token operator">: </span><a href="../-device/index.html">Device</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-hand-off-entry/index.html">HandOffEntry</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What <a href="hand-off.html">device</a> is handed of it when it pairs or fetches the hand-off again (<a href="../../../servable-protocol/io.github.servablekit.protocol/-host-hand-off/index.html">io.github.servablekit.protocol.HostHandOff</a>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-179159744%2FFunctions%2F-762590224" anchor-label="letGoOfMedia" id="-179159744%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="let-go-of-media.html"><span>let</span><wbr><span>Go</span><wbr><span>Of</span><wbr><span><span>Media</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-179159744%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="let-go-of-media.html"><span class="token function">letGoOfMedia</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Before the media folder is moved, and before <a href="stop.html">stop</a>: whatever of this servable goes on using the folder while the host is stopped (containers of its own) is stopped here, returning once nothing writes any more. The host is started again after the move, and <a href="start.html">start</a> brings it back. Throwing — its message a sentence for the owner — cancels the move: the media stays where it was. Nothing to do for one that lives in the host's process.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="417852999%2FFunctions%2F-762590224" anchor-label="mount" id="417852999%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="mount.html"><span><span>mount</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="417852999%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="mount.html"><span class="token function">mount</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">route<span class="token operator">: </span><span data-unresolved-link="io.ktor.server.routing/Route///PointingToDeclaration/">Route</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Its routes on the host's server, under a path of its own: <code class="lang-kotlin">/api/photos</code>. <code class="lang-kotlin">/{id}/</code> is its people pages' (<a href="people.html">people</a>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2021623714%2FFunctions%2F-762590224" anchor-label="needs" id="2021623714%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-described/needs.html"><span><span>needs</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2021623714%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-described/needs.html"><span class="token function">needs</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-need/index.html">Need</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">What it is blocked on or lacks, each with what to do about it: on the kit's screen, and at the head of every manager page but the one that sees to it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-293598808%2FFunctions%2F-762590224" anchor-label="picture" id="-293598808%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../picture.html"><span><span>picture</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-293598808%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-described/index.html">Described</a><span class="token punctuation">.</span><a href="../picture.html"><span class="token function">picture</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph"><a href="../-described/look.html">look</a>'s picture, read from its servable's own resources; null for none, or none found there.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1476292056%2FFunctions%2F-762590224" anchor-label="settings" id="1476292056%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-described/settings.html"><span><span>settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1476292056%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-described/settings.html"><span class="token function">settings</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-setting/index.html">Setting</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Its few settings and actions for the kit's screen; the rest are in its manager.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="176636927%2FFunctions%2F-762590224" anchor-label="signedIn" id="176636927%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="signed-in.html"><span>signed</span><wbr><span><span>In</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="176636927%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="signed-in.html"><span class="token function">signedIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">login<span class="token operator">: </span><a href="../-typed-login/index.html">TypedLogin</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The owner or a person has just signed in with their password, or chosen a new one: the one moment the kit has it, for it keeps a hash alone. For a servable whose services have apps of their own, where the same login is to work. It returns at once, and <strong>the password is never written down or logged</strong>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-332982341%2FFunctions%2F-762590224" anchor-label="start" id="-332982341%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start.html"><span><span>start</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-332982341%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="start.html"><span class="token function">start</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">host<span class="token operator">: </span><a href="../-host/index.html">Host</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Started by the host, once, after <a href="mount.html">mount</a>: its timed jobs and what it keeps running.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="610209704%2FFunctions%2F-762590224" anchor-label="stop" id="610209704%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="stop.html"><span><span>stop</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="610209704%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="stop.html"><span class="token function">stop</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stopped by the host: everything it started ends, and its files are closed. Not started again after.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1441236537%2FFunctions%2F-762590224" anchor-label="summary" id="1441236537%2FFunctions%2F-762590224" data-filterable-set=":servable/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":servable/main" data-filterable-set=":servable/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-described/summary.html"><span><span>summary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1441236537%2FFunctions%2F-762590224"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":servable/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-described/summary.html"><span class="token function">summary</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">One line on a card when the kit serves several: <code class="lang-kotlin">1 film · 0 series · nothing downloading</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

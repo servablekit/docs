@@ -1,0 +1,10 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+
+module:servable
+io.github.servablekit
+io.github.servablekit.manager
+module:servable-android
+io.github.servablekit.android
+module:servable-protocol
+io.github.servablekit.protocol

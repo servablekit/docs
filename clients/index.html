@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clients · ServableKit</title><link rel="icon" href="../icon.png"><style>
+:root{--bg:#fff;--panel:#f6f7f9;--text:#1b1d21;--muted:#5d636e;--line:#dfe2e7;--link:#1d5fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#17191d;--text:#e8eaed;--muted:#a0a6b0;--line:#2a2d33;--link:#8ec1ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--link)}.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{padding:32px 16px;position:sticky;top:0;align-self:start}nav strong{display:block;margin:0 10px 12px;font-size:18px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--panel);color:var(--text)}
+main{padding:32px 24px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:21px;margin:36px 0 10px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(--line);border-radius:14px;margin:0 8px 0 0}
+@media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
+</style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/">Get started</a><a href="../servable/">Write a servable</a><a href="../pages/">Pages</a><a href="../app/">The app</a><a href="../clients/" aria-current=page>Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="clients">Clients</h1>
+<p>A browser needs nothing: it joins with the code on the server's screen. This is for an app of your own. <code>servable-protocol</code> has every message below as a Kotlin class.</p>
+<p>Send the header <code>Servable: 2</code> with the requests on this page.</p>
+<h2 id="find-a-server">Find a server</h2>
+<p><code>GET /api/hello</code> needs no sign-in:</p>
+<pre><code>{
+  &quot;app&quot;: &quot;servable&quot;,
+  &quot;protocol&quot;: 2,
+  &quot;name&quot;: &quot;Kitchen phone&quot;,
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;429bb410-86f2-48df-bdc5-823715caada5&quot;,
+  &quot;servables&quot;: { &quot;notes&quot;: 1 },
+  &quot;addresses&quot;: [&quot;http://192.168.1.20:8090&quot;]
+}</code></pre>
+<p>A bundle with an <code>edition</code> is announced as <code>_servable._tcp</code>. Keep the <code>id</code>: the address can change, and the <code>id</code> does not.</p>
+<h2 id="pair">Pair</h2>
+<p>The owner opens <strong>Pair a device</strong>, and a six-digit code is shown for ten minutes.</p>
+<pre><code>POST /api/handoff
+{ &quot;code&quot;: &quot;123456&quot;, &quot;device&quot;: &quot;Sam&#x27;s phone&quot; }</code></pre>
+<pre><code>{
+  &quot;protocol&quot;: 2,
+  &quot;name&quot;: &quot;Kitchen phone&quot;,
+  &quot;id&quot;: &quot;429bb410-86f2-48df-bdc5-823715caada5&quot;,
+  &quot;token&quot;: &quot;…&quot;,
+  &quot;person&quot;: null,
+  &quot;entries&quot;: [
+    {
+      &quot;servable&quot;: &quot;notes&quot;,
+      &quot;kind&quot;: &quot;NOTES&quot;,
+      &quot;name&quot;: &quot;Notes&quot;,
+      &quot;address&quot;: &quot;http://192.168.1.20:8090&quot;,
+      &quot;signIn&quot;: &quot;…&quot;,
+      &quot;features&quot;: [&quot;write&quot;]
+    }
+  ]
+}</code></pre>
+<p>Keep <code>token</code> where the platform keeps secrets. Send it in place of the code to get the entries again: they change when the owner changes what the device may do.</p>
+<p>Send <code>signIn</code> as <code>Authorization: Bearer</code> to the servable's own API at <code>address</code>.</p>
+<p>A refusal is 401, with a <code>reason</code>: <code>wrong</code>, <code>expired</code>, <code>locked</code>, <code>used</code>, <code>forgotten</code> or <code>malformed</code>. On <code>forgotten</code>, pair again.</p>
+<h2 id="be-told-of-changes">Be told of changes</h2>
+<p>Open a WebSocket at <code>/api/changes</code>. Send <code>{ &quot;signIn&quot;: &quot;…&quot; }</code> within ten seconds; the first answer means the device is in. After it, each message says what has changed, and the client reads that again. <code>HostChange</code> lists the words.</p>
+<h2 id="leave">Leave</h2>
+<p><code>POST /api/unpair</code> with <code>{ &quot;token&quot;: &quot;…&quot; }</code> ends the pairing.</p></main></div></body></html>

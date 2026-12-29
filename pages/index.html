@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pages · ServableKit</title><link rel="icon" href="../icon.png"><style>
+:root{--bg:#fff;--panel:#f6f7f9;--text:#1b1d21;--muted:#5d636e;--line:#dfe2e7;--link:#1d5fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f11;--panel:#17191d;--text:#e8eaed;--muted:#a0a6b0;--line:#2a2d33;--link:#8ec1ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--link)}.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{padding:32px 16px;position:sticky;top:0;align-self:start}nav strong{display:block;margin:0 10px 12px;font-size:18px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current]{background:var(--panel);color:var(--text)}
+main{padding:32px 24px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 16px}h2{font-size:21px;margin:36px 0 10px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(--line);border-radius:14px;margin:0 8px 0 0}
+@media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
+</style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/">Get started</a><a href="../servable/">Write a servable</a><a href="../pages/" aria-current=page>Pages</a><a href="../app/">The app</a><a href="../clients/">Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="pages">Pages</h1>
+<p>Pages are written in Kotlin with kotlinx.html, and kept up to date with htmx. The kit draws the frame round them and signs people in.</p>
+<div class="table"><table><tr><th></th><th>Address</th><th>Who gets in</th><th>Given by</th></tr><tr><td>The manager</td><td><code>/manage/{id}</code></td><td>The owner</td><td><code>manager</code>, a <code>ManagerPages</code></td></tr><tr><td>People pages</td><td><code>/{id}/</code></td><td>Anyone paired</td><td><code>people</code>, a <code>PeoplePages</code></td></tr></table></div>
+<h2 id="a-page">A page</h2>
+<pre><code>override fun mount(route: Route, frame: Frame) {
+    route.get { frame.respondPage(call, &quot;Notes&quot;, &quot;notes&quot;) { page(frame) } }
+}</code></pre>
+<p>The last argument is the entry to mark in the sidebar, by its <code>id</code> in <code>entries</code>. Build every link on <code>frame.base</code>.</p>
+<p>The first people page is <code>route.get(&quot;/&quot;)</code>, with the slash.</p>
+<h2 id="parts-that-update-themselves">Parts that update themselves</h2>
+<pre><code>section {
+    id = &quot;notes-list&quot;
+    live(&quot;${frame.base}/list&quot;, &quot;#notes-list&quot;)
+    // ...
+}</code></pre>
+<p>Add a route at that address that answers with <code>frame.respondFragment</code> and the same part. It is fetched again whenever <code>frame.changed()</code> is called, or the servable's <code>changes</code> emits. For something that moves often, such as how far a download is, emit <code>moves</code>, and have the part listen for <code>WORK_EVENT</code>.</p>
+<h2 id="forms">Forms</h2>
+<p>Send a form with htmx: <code>hx-post</code> to your route, <code>hx-target</code> and <code>hx-select</code> for the part to replace. The kit refuses forms sent from other sites.</p>
+<p>A people page asks <code>frame.viewer(call)</code> who is there. Check it in the <code>post</code> as well as when drawing: a form that is not shown can still be sent.</p>
+<h2 id="look">Look</h2>
+<p>The frame's stylesheet has classes to use, among them <code>card</code>, <code>card list</code>, <code>setting</code> for a row, <code>stacked</code> for a form, <code>muted</code>, <code>stats</code> and <code>primary</code> for the main button. <code>ServableLook.palette</code> gives the pages your colours.</p></main></div></body></html>
