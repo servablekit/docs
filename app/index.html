@@ -23,7 +23,7 @@ td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(
 <li><code>signedWith(&quot;photos&quot;)</code>: signs releases with the key named by the Gradle properties <code>photos.storeFile</code>, <code>photos.storePassword</code>, <code>photos.keyAlias</code> and <code>photos.keyPassword</code>. Keep them in <code>~/.gradle/gradle.properties</code>, never in the project.</li>
 </ul>
 <h2 id="permissions">Permissions</h2>
-<div class="table"><table><tr><th>Permission</th><th>Why</th></tr><tr><td>Network</td><td>To serve.</td></tr><tr><td>Notifications</td><td>The notification that shows the server is on.</td></tr><tr><td>Foreground service, special use</td><td>To stay on. Google Play reviews it.</td></tr></table></div>
+<div class="table"><table><tr><th>Permission</th><th>Why</th></tr><tr><td>Network</td><td>To serve.</td></tr><tr><td>Notifications</td><td>The notification that shows the server is on.</td></tr><tr><td>Foreground service, special use</td><td>To stay on. Google Play reviews it.</td></tr><tr><td>Run at startup</td><td>A server left on comes back after the device restarts.</td></tr></table></div>
 <p>These come with the kit.</p>
 <h2 id="all-files-access">All-files access</h2>
 <p>The media folder is the app's own, and removing the app removes it. For one that stays, that can be on an SD card or a USB drive, or beside folders the owner already has, list the permission in your manifest:</p>
