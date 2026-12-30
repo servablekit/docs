@@ -15,7 +15,7 @@ td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(
 @media(max-width:760px){.wrap{display:block}nav{position:static;display:flex;flex-wrap:wrap;padding:16px 14px 0}nav strong{width:100%}main{padding:20px 24px 60px}}
 </style></head><body><div class="wrap"><nav><strong>ServableKit</strong><a href="../">Home</a><a href="../start/">Get started</a><a href="../servable/">Write a servable</a><a href="../pages/">Pages</a><a href="../app/" aria-current=page>The app</a><a href="../computer/">On a computer</a><a href="../clients/">Clients</a><a href="../api/">API reference</a><a href="../versions/">Versions</a><a href="../licence/">Licence</a></nav><main><h1 id="the-app">The app</h1>
 <h2 id="servablebundle">ServableBundle</h2>
-<div class="table"><table><tr><td><code>port</code></td><td>The port it asks for. The next free one is used when it is taken.</td></tr><tr><td><code>mediaFolder</code></td><td>Its media folder's name; <code>Media</code> if left out. An app whose manifest lists <code>MANAGE_EXTERNAL_STORAGE</code> asks a new owner where it goes: the phone, an SD card or a USB drive. A folder of that name already there is used as it is. Give it a name of your own.</td></tr><tr><td><code>edition</code></td><td>Announces the server on the network (<code>_servable._tcp</code>). Leave it out for a server that is not looked for.</td></tr><tr><td><code>servables</code></td><td>Makes them. An app can have several.</td></tr></table></div>
+<div class="table"><table><tr><td><code>port</code></td><td>The port it asks for. The next free one is used when it is taken.</td></tr><tr><td><code>mediaFolder</code></td><td>Its media folder's name; <code>Media</code> if left out. An app whose manifest lists <code>MANAGE_EXTERNAL_STORAGE</code> asks a new owner where it goes: the phone, an SD card or a USB drive. A folder of that name already there is used as it is. Give it a name of your own.</td></tr><tr><td><code>edition</code></td><td>Announces the server on the network (<code>_servable._tcp</code>). Leave it out for a server that is not looked for.</td></tr><tr><td><code>releases</code></td><td>Where newer versions are listed: see <a href="../#updates">Updates</a>. Leave it out for an app that does not look.</td></tr><tr><td><code>servables</code></td><td>Makes them. An app can have several.</td></tr></table></div>
 <h2 id="the-build-file">The build file</h2>
 <p>The plugin <code>io.github.servablekit.app</code> applies Android's, and sets the SDK versions, Java 21 and packaging. Debug builds have <code>.debug</code> added to their id, so both can be installed. <code>servableApp</code> has two settings:</p>
 <ul>
@@ -25,6 +25,17 @@ td code{overflow-wrap:normal}img{width:240px;max-width:46%;border:1px solid var(
 <h2 id="permissions">Permissions</h2>
 <div class="table"><table><tr><th>Permission</th><th>Why</th></tr><tr><td>Network</td><td>To serve.</td></tr><tr><td>Notifications</td><td>The notification that shows the server is on.</td></tr><tr><td>Foreground service, special use</td><td>To stay on. Google Play reviews it.</td></tr><tr><td>Run at startup</td><td>A server left on comes back after the device restarts.</td></tr></table></div>
 <p>These come with the kit.</p>
+<p>On a phone whose maker keeps apps from starting themselves (Xiaomi's *Autostart*), the first screen says so and opens the setting.</p>
+<h2 id="updates">Updates</h2>
+<pre><code>releases =
+    Releases(
+        list = &quot;https://example.com/versions.json&quot;,
+        id = &quot;photos&quot;,
+        download = { version -&gt; &quot;https://example.com/photos-$version.apk&quot; },
+    )</code></pre>
+<p>The list is a file you put with each release, with the version out now under each id:</p>
+<pre><code>{&quot;photos&quot;: &quot;1.2.0&quot;}</code></pre>
+<p>It is read once a day while the server is on, and when the owner presses *Check Now*. Nothing is sent. A newer version is shown to the owner on the first screen, on the server's front page and in its settings, and once as a notification. Nothing is installed by itself.</p>
 <h2 id="all-files-access">All-files access</h2>
 <p>The media folder is the app's own, and removing the app removes it. For one that stays, that can be on an SD card or a USB drive, or beside folders the owner already has, list the permission in your manifest:</p>
 <pre><code>&lt;uses-permission android:name=&quot;android.permission.MANAGE_EXTERNAL_STORAGE&quot; /&gt;</code></pre>
