@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.servablekit",
+    "module": "servable-jvm",
+    "version": "0.1.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.servablekit",
+          "module": "servable",
+          "version": {
+            "requires": "0.1.8"
+          }
+        },
+        {
+          "group": "io.github.servablekit",
+          "module": "servable-core",
+          "version": {
+            "requires": "0.1.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-jvm-0.1.8.jar",
+          "url": "servable-jvm-0.1.8.jar",
+          "size": 80317,
+          "sha512": "e9f5cb6eeec8b2817702b252c909b70c113c01f03749926824f6eff0bfdfa7baf753054e31a739397012972d02a5c5631838dad32c87be0dc3ab9dab362a7563",
+          "sha256": "a99b32e317d3e854ddbb0f9b901b2188c96fe78a96323cc794c31221d7573c26",
+          "sha1": "81bc941c61f72bf3da0c697b57005bc552855d29",
+          "md5": "f6dd39a2bf5375c8b3bb84d6ab6ef267"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.ktor",
+          "module": "ktor-server-netty",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jmdns",
+          "module": "jmdns",
+          "version": {
+            "requires": "3.6.5"
+          }
+        },
+        {
+          "group": "io.github.servablekit",
+          "module": "servable",
+          "version": {
+            "requires": "0.1.8"
+          }
+        },
+        {
+          "group": "io.github.servablekit",
+          "module": "servable-core",
+          "version": {
+            "requires": "0.1.8"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-jvm-0.1.8.jar",
+          "url": "servable-jvm-0.1.8.jar",
+          "size": 80317,
+          "sha512": "e9f5cb6eeec8b2817702b252c909b70c113c01f03749926824f6eff0bfdfa7baf753054e31a739397012972d02a5c5631838dad32c87be0dc3ab9dab362a7563",
+          "sha256": "a99b32e317d3e854ddbb0f9b901b2188c96fe78a96323cc794c31221d7573c26",
+          "sha1": "81bc941c61f72bf3da0c697b57005bc552855d29",
+          "md5": "f6dd39a2bf5375c8b3bb84d6ab6ef267"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../servable-protocol/0.1.8/servable-protocol-0.1.8.module",
+    "group": "io.github.servablekit",
+    "module": "servable-protocol",
+    "version": "0.1.8",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-protocol-jvm-0.1.8.jar",
+          "url": "servable-protocol-jvm-0.1.8.jar",
+          "size": 73712,
+          "sha512": "c0df764f0fb4b9a90de5b15f634b5c1892d0dc19c1d1d0c4cab8e17d8e569e83647a67a3c59588d27fc19b4df7d6ae6d12bd1b5f18da0e906f2be008c10a3c10",
+          "sha256": "4268b66f39eaebd1caa8fd115d0c2fa6a588cca312b889cdd06d6b4cf9042f3c",
+          "sha1": "2cd93b319c6074ba00cbe54b660592a44e0ad975",
+          "md5": "9dd62cb771dc29c6b0cbf6e14b28bbe8"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-protocol-jvm-0.1.8.jar",
+          "url": "servable-protocol-jvm-0.1.8.jar",
+          "size": 73712,
+          "sha512": "c0df764f0fb4b9a90de5b15f634b5c1892d0dc19c1d1d0c4cab8e17d8e569e83647a67a3c59588d27fc19b4df7d6ae6d12bd1b5f18da0e906f2be008c10a3c10",
+          "sha256": "4268b66f39eaebd1caa8fd115d0c2fa6a588cca312b889cdd06d6b4cf9042f3c",
+          "sha1": "2cd93b319c6074ba00cbe54b660592a44e0ad975",
+          "md5": "9dd62cb771dc29c6b0cbf6e14b28bbe8"
+        }
+      ]
+    }
+  ]
+}
