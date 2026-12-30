@@ -1,0 +1,93 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../servable-protocol/0.1.6/servable-protocol-0.1.6.module",
+    "group": "io.github.servablekit",
+    "module": "servable-protocol",
+    "version": "0.1.6",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "wasmJsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-protocol-wasm-js-0.1.6.klib",
+          "url": "servable-protocol-wasm-js-0.1.6.klib",
+          "size": 52089,
+          "sha512": "c700f773a08f9f1b5ed2a789631473bf0db868008ea9b7b6e540785e4d04ee9c5c2b074f1450dfaca96e5707288f8a740a478d79746e05e37ce0ea4c71845589",
+          "sha256": "7b242c346076a88861b883befacaa4869d6f185121611942ea1afe705ffb9cec",
+          "sha1": "d1f6ccbfe03bcd62038f49541b93f4f504078e25",
+          "md5": "0702096abc36e644b3a3bf7540c0aa98"
+        }
+      ]
+    },
+    {
+      "name": "wasmJsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "servable-protocol-wasm-js-0.1.6.klib",
+          "url": "servable-protocol-wasm-js-0.1.6.klib",
+          "size": 52089,
+          "sha512": "c700f773a08f9f1b5ed2a789631473bf0db868008ea9b7b6e540785e4d04ee9c5c2b074f1450dfaca96e5707288f8a740a478d79746e05e37ce0ea4c71845589",
+          "sha256": "7b242c346076a88861b883befacaa4869d6f185121611942ea1afe705ffb9cec",
+          "sha1": "d1f6ccbfe03bcd62038f49541b93f4f504078e25",
+          "md5": "0702096abc36e644b3a3bf7540c0aa98"
+        }
+      ]
+    }
+  ]
+}
